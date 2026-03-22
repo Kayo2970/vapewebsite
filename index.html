@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaporX - Premium Vaping Experience</title>
+    <meta name="description" content="Discover the ultimate vaping experience with VaporX. Shop premium vape pens, e-liquids, disposables, and accessories.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+
+    <!-- Cart Overlay + Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3>Your Cart</h3>
+        <button class="cart-close-btn" onclick="closeCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <p>Your cart is empty</p>
+          <button class="btn btn-primary" onclick="closeCart()">Start Shopping</button>
+        </div>
+      </div>
+      <div class="cart-drawer-footer">
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span id="cart-total">₹0</span>
+        </div>
+        <p class="cart-shipping-note">Shipping calculated at checkout</p>
+        <button class="btn btn-primary" style="width:100%;margin-top:.5rem;">Proceed to Checkout</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:.75rem;" onclick="closeCart()">Continue Shopping</button>
+      </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">VAPOR<span>X</span></a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <div class="nav-dropdown">
+                  <a href="catalog.html" class="nav-dropdown-toggle">Shop <span class="chevron">▾</span></a>
+                  <div class="nav-dropdown-menu">
+                    <a href="catalog.html?cat=disposable">Disposable Vapes</a>
+                    <a href="catalog.html?cat=nic-salts">Nic Salts</a>
+                    <a href="catalog.html?cat=devices">Vape Devices</a>
+                    <a href="catalog.html">All Products</a>
+                  </div>
+                </div>
+                <div class="nav-dropdown">
+                  <a href="#" class="nav-dropdown-toggle">Brands <span class="chevron">▾</span></a>
+                  <div class="nav-dropdown-menu">
+                    <a href="catalog.html?brand=ELF+BAR">ELF BAR</a>
+                    <a href="catalog.html?brand=IGET">IGET</a>
+                    <a href="catalog.html?brand=Funky+Republic">Funky Republic</a>
+                    <a href="catalog.html?brand=Vaporesso">Vaporesso</a>
+                    <a href="catalog.html?brand=BLVK">BLVK</a>
+                  </div>
+                </div>
+                <a href="#about">About</a>
+            </div>
+            <div class="nav-icons">
+                <i data-lucide="search"></i>
+                <div class="cart-icon-wrapper">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <button class="theme-toggle" aria-label="Switch theme"></button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">Elevate Your<br><span class="gradient-text">Vaping Experience</span></h1>
+            <p class="hero-subtitle">Discover our premium collection of next-generation vaping devices, artisanal e-liquids, and essential accessories tailored for the connoisseur.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">Shop Now</a>
+                <a href="#categories" class="btn btn-secondary">Explore Categories</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <img src="images/hero_vape_dark.png" alt="Premium Vape Device" class="hero-img" id="hero-img">
+            <div class="glow-effect"></div>
+        </div>
+    </header>
+
+    <!-- Categories Showcase -->
+    <section class="categories-section" id="categories">
+      <div class="section-container">
+        <h2 class="section-title">Shop by <span class="gradient-text">Category</span></h2>
+        <div class="categories-grid">
+          <a href="catalog.html?cat=disposable" class="category-card cat-disposable">
+            <div class="category-img-wrap">
+              <img src="https://www.vapemonk.in/wp-content/uploads/2026/01/elfbar-raya-D3-5.webp" alt="Disposable Vapes" loading="lazy">
+            </div>
+            <div class="category-card-info">
+              <h3>Disposable Vapes</h3>
+              <p>800+ Products</p>
+              <span class="category-cta">Shop Now →</span>
+            </div>
+          </a>
+          <a href="catalog.html?cat=nic-salts" class="category-card cat-nicsal">
+            <div class="category-img-wrap">
+              <img src="https://www.vapemonk.in/wp-content/uploads/2024/09/1_2b5a116f-4a6f-4808-b7ae-bd1dfa211590-300x300.jpg" alt="Nic Salts" loading="lazy">
+            </div>
+            <div class="category-card-info">
+              <h3>Nic Salts</h3>
+              <p>266 Products</p>
+              <span class="category-cta">Shop Now →</span>
+            </div>
+          </a>
+          <a href="catalog.html?cat=devices" class="category-card cat-devices">
+            <div class="category-img-wrap">
+              <img src="https://www.vapemonk.in/wp-content/uploads/2024/09/1_be729824-ec65-4ea6-8c65-267fdfa4d8bf-300x300.jpg" alt="Vape Devices" loading="lazy">
+            </div>
+            <div class="category-card-info">
+              <h3>Vape Devices</h3>
+              <p>70 Products</p>
+              <span class="category-cta">Shop Now →</span>
+            </div>
+          </a>
+          <a href="catalog.html" class="category-card cat-all">
+            <div class="category-img-wrap">
+              <img src="https://www.vapemonk.in/wp-content/uploads/2026/01/5BF92C06-977B-4A2A-B850-181D0914A394-300x300.png" alt="All Products" loading="lazy">
+            </div>
+            <div class="category-card-info">
+              <h3>All Products</h3>
+              <p>Browse Everything</p>
+              <span class="category-cta">Shop Now →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="section-container">
+            <div class="section-title-row">
+              <h2 class="section-title">Trending <span class="gradient-text">Now</span></h2>
+              <a href="catalog.html" class="view-all-link">View All →</a>
+            </div>
+            <div class="product-grid">
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-grape-mint.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-grape-mint.jpg" alt="Elf Bar Raya D3 Grape mint - 25000" id="prod-elf-bar-raya-d3-grape-mint-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-grape-mint.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Grape mint - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-strawberry-ice-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-strawberry-ice-13000-puffs.jpg" alt="ELFBAR RAYA D1 - Strawberry ice" id="prod-elfbar-raya-d1-strawberry-ice-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-strawberry-ice-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELFBAR RAYA D1 - Strawberry ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-ribena-lychee-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-ribena-lychee-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Ribena Lychee" id="prod-elf-bar-raya-d1-ribena-lychee-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-ribena-lychee-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Ribena Lychee</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-passion-fruit-mango-ice-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-passion-fruit-mango-ice-30k.jpg" alt="Elf Bar Ice King - Passion Fruit Mango Ice - 30K" id="prod-elf-bar-ice-king-passion-fruit-mango-ice-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-passion-fruit-mango-ice-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Passion Fruit Mango Ice - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-blue-razz-ice-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-blue-razz-ice-13000-puffs.jpg" alt="Elfbar Raya D1 - Blue Razz Ice" id="prod-elfbar-raya-d1-blue-razz-ice-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-blue-razz-ice-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Blue Razz Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-blueberry-raspberry-watermelon-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-blueberry-raspberry-watermelon-30k.jpg" alt="Elf Bar Ice King - Blueberry Raspberry Watermelon - 30K" id="prod-elf-bar-ice-king-blueberry-raspberry-watermelon-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-blueberry-raspberry-watermelon-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Blueberry Raspberry Watermelon - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-strawberry-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-strawberry-ice.jpg" alt="Elf Bar Raya D3 Strawberry Ice - 25000" id="prod-elf-bar-raya-d3-strawberry-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-strawberry-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Strawberry Ice - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-funky-republic-fi3000-apple-watermelon-3000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_funky-republic-fi3000-apple-watermelon-3000-puffs.jpg" alt="Funky Republic Fi3000 – Apple Watermelon (3000 Puffs)" id="prod-funky-republic-fi3000-apple-watermelon-3000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-funky-republic-fi3000-apple-watermelon-3000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Funky Republic Fi3000 – Apple Watermelon (3000 Puffs)</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-ribena-lychee-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-ribena-lychee-30k.jpg" alt="Elf Bar Ice King - Ribena Lychee - 30K" id="prod-elf-bar-ice-king-ribena-lychee-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-ribena-lychee-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Ribena Lychee - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-mango-strawberry-ice-cream-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-mango-strawberry-ice-cream-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Mango Strawberry Ice Cream" id="prod-elf-bar-raya-d1-mango-strawberry-ice-cream-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-mango-strawberry-ice-cream-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Mango Strawberry Ice Cream</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-moon-night-kala-khatta-syrup.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-moon-night-kala-khatta-syrup.jpg" alt="Elf Bar Moon Night 40k – Kala Khatta Syrup" id="prod-elf-bar-moon-night-kala-khatta-syrup-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-moon-night-kala-khatta-syrup.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Moon Night 40k – Kala Khatta Syrup</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-watermelon-ice-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-watermelon-ice-30k.jpg" alt="Elf Bar Ice King - Watermelon Ice - 30K" id="prod-elf-bar-ice-king-watermelon-ice-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-watermelon-ice-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Watermelon Ice - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-watermelon-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-watermelon-ice.jpg" alt="Elf Bar Raya D3 Watermelon Ice - 25000" id="prod-elf-bar-raya-d3-watermelon-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-watermelon-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Watermelon Ice - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-strawberry-kiwi-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-strawberry-kiwi-ice.jpg" alt="Elf Bar Raya D3 Pro - 30K - Strawberry Kiwi Ice" id="prod-elf-bar-raya-d3-pro-30k-strawberry-kiwi-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-strawberry-kiwi-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro - 30K - Strawberry Kiwi Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-apple-peach.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-apple-peach.jpg" alt="Elf Bar Raya D3 Apple peach - 25000" id="prod-elf-bar-raya-d3-apple-peach-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-apple-peach.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Apple peach - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-double-apple.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-double-apple.jpg" alt="Elf Bar Raya D3 Double Apple - 25000" id="prod-elf-bar-raya-d3-double-apple-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-double-apple.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Double Apple - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-kiwi-passion-fruit-guava-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-kiwi-passion-fruit-guava-30k.jpg" alt="Elf Bar Ice King - Kiwi Passion Fruit Guava - 30K" id="prod-elf-bar-ice-king-kiwi-passion-fruit-guava-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-kiwi-passion-fruit-guava-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Kiwi Passion Fruit Guava - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-blackberry-cranberry-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-blackberry-cranberry-30k.jpg" alt="Elf Bar Ice King - Blackberry Cranberry - 30K" id="prod-elf-bar-ice-king-blackberry-cranberry-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-blackberry-cranberry-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Blackberry Cranberry - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-cola-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-cola-ice.jpg" alt="Elf Bar Raya D3 Pro - 30K - Cola Ice" id="prod-elf-bar-raya-d3-pro-30k-cola-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-cola-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro - 30K - Cola Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-funky-republic-fi3000-blue-mint-rose-3000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_funky-republic-fi3000-blue-mint-rose-3000-puffs.jpg" alt="Funky Republic Fi3000 – Blue Mint Rose (3000 Puffs)" id="prod-funky-republic-fi3000-blue-mint-rose-3000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-funky-republic-fi3000-blue-mint-rose-3000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Funky Republic Fi3000 – Blue Mint Rose (3000 Puffs)</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-double-mango-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-double-mango-13000-puffs.jpg" alt="Elfbar Raya D1 - Double Mango" id="prod-elfbar-raya-d1-double-mango-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-double-mango-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Double Mango</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-cherry-watermelon-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-cherry-watermelon-13000-puffs.jpg" alt="Elfbar Raya D1 - Cherry Watermelon" id="prod-elfbar-raya-d1-cherry-watermelon-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-cherry-watermelon-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Cherry Watermelon</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-kiwi-passion-fruit-guava.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-kiwi-passion-fruit-guava.jpg" alt="Elf Bar Raya D3 Kiwi passion fruit guava - 25000" id="prod-elf-bar-raya-d3-kiwi-passion-fruit-guava-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-kiwi-passion-fruit-guava.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Kiwi passion fruit guava - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-cola-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-cola-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Cola" id="prod-elf-bar-raya-d1-cola-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-cola-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Cola</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-kiwi-guava-grape-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-kiwi-guava-grape-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Kiwi Guava Grape" id="prod-elf-bar-raya-d1-kiwi-guava-grape-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-kiwi-guava-grape-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Kiwi Guava Grape</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-funky-republic-fi3000-pineapple-passion-lemon.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_funky-republic-fi3000-pineapple-passion-lemon.jpg" alt="Funky Republic Fi3000 – Pineapple Passion Lemon" id="prod-funky-republic-fi3000-pineapple-passion-lemon-img">
+                    <div class="product-overlay">
+                        <a href="product-funky-republic-fi3000-pineapple-passion-lemon.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Funky Republic Fi3000 – Pineapple Passion Lemon</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-peach-lychee-blackcurrant.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-peach-lychee-blackcurrant.jpg" alt="Elf Bar Raya D3 Pro - 30K - Peach Lychee Blackcurrant" id="prod-elf-bar-raya-d3-pro-30k-peach-lychee-blackcurrant-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-peach-lychee-blackcurrant.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro - 30K - Peach Lychee Blackcurrant</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-40k-puffs-mix-berry.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-40k-puffs-mix-berry.jpg" alt="Elf Bar TRIO 40000 Puffs – Mix Berry" id="prod-elf-bar-trio-40k-puffs-mix-berry-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-40k-puffs-mix-berry.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar TRIO 40000 Puffs – Mix Berry</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-buy-elf-bar-trio-peach-mango-watermelon-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_buy-elf-bar-trio-peach-mango-watermelon-40k-puffs.jpg" alt="Buy Elf Bar Trio - Peach Mango Watermelon - 40k Puffs" id="prod-buy-elf-bar-trio-peach-mango-watermelon-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-buy-elf-bar-trio-peach-mango-watermelon-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Buy Elf Bar Trio - Peach Mango Watermelon - 40k Puffs</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-mixed-berries-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-mixed-berries-30k.jpg" alt="Elf Bar Ice King - Mixed Berries - 30K" id="prod-elf-bar-ice-king-mixed-berries-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-mixed-berries-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Mixed Berries - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-funky-republic-fi3000-mountain-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/product_disposable_vape.png" alt="Funky Republic Fi3000 – Mountain Ice" id="prod-funky-republic-fi3000-mountain-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-funky-republic-fi3000-mountain-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Funky Republic Fi3000 – Mountain Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-grape-ice-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-grape-ice-40k-puffs.jpg" alt="Elf Bar Trio - Grape Ice - 40k Puffs" id="prod-elf-bar-trio-grape-ice-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-grape-ice-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Trio - Grape Ice - 40k Puffs</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-grape-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-grape-ice.jpg" alt="Elf bar Raya d3 pro -30k - Grape ice" id="prod-elf-bar-raya-d3-pro-30k-grape-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-grape-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf bar Raya d3 pro -30k - Grape ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-40000-puffs-peach-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-40000-puffs-peach-ice.jpg" alt="Elf Bar TRIO 40000 Puffs - Peach ice" id="prod-elf-bar-trio-40000-puffs-peach-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-40000-puffs-peach-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar TRIO 40000 Puffs - Peach ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-blue-razz-ice-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-blue-razz-ice-30k.jpg" alt="Elf Bar Ice King - Blue Razz Ice - 30K" id="prod-elf-bar-ice-king-blue-razz-ice-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-blue-razz-ice-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Blue Razz Ice - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-moon-night-coconut-toasty.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-moon-night-coconut-toasty.jpg" alt="Elf Bar MoonNight 40k – Coconut Toasty" id="prod-elf-bar-moon-night-coconut-toasty-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-moon-night-coconut-toasty.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar MoonNight 40k – Coconut Toasty</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-peach-mango-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-peach-mango-13000-puffs.jpg" alt="Elfbar Raya D1 - Peach Mango" id="prod-elfbar-raya-d1-peach-mango-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-peach-mango-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Peach Mango</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-blueberry-raspberry-ice-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-blueberry-raspberry-ice-40k-puffs.jpg" alt="Elf Bar Trio - Blueberry Raspberry Ice - 40K Puffs" id="prod-elf-bar-trio-blueberry-raspberry-ice-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-blueberry-raspberry-ice-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Trio - Blueberry Raspberry Ice - 40K Puffs</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-mixed-berry-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-mixed-berry-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Mixed Berry" id="prod-elf-bar-raya-d1-mixed-berry-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-mixed-berry-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Mixed Berry</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-blue-razz-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-blue-razz-ice.jpg" alt="Elf Bar Raya D3 Pro - 30K - Blue Razz Ice" id="prod-elf-bar-raya-d3-pro-30k-blue-razz-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-blue-razz-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro - 30K - Blue Razz Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-summer-edition-triple-mint-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-summer-edition-triple-mint-40k-puffs.jpg" alt="ELF BAR ICE KING – SUMMER EDITION – TRIPLE MINT – 40K PUFFS" id="prod-elf-bar-ice-king-summer-edition-triple-mint-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-summer-edition-triple-mint-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR ICE KING – SUMMER EDITION – TRIPLE MINT – 40K PUFFS</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-lychee-juicy-peach-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-lychee-juicy-peach-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Lychee Juicy Peach" id="prod-elf-bar-raya-d1-lychee-juicy-peach-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-lychee-juicy-peach-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Lychee Juicy Peach</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-watermelon-ice-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-watermelon-ice-13000-puffs.jpg" alt="Elfbar Raya D1 - Watermelon Ice" id="prod-elfbar-raya-d1-watermelon-ice-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-watermelon-ice-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Watermelon Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-summer-edition-mineral-water-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-summer-edition-mineral-water-40k-puffs.jpg" alt="ELF BAR ICE KING – SUMMER EDITION – MINERAL WATER – 40K PUFFS" id="prod-elf-bar-ice-king-summer-edition-mineral-water-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-summer-edition-mineral-water-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR ICE KING – SUMMER EDITION – MINERAL WATER – 40K PUFFS</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-blackberry-cranberry-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-blackberry-cranberry-13000-puffs.jpg" alt="Elfbar Raya D1 - Blackberry Cranberry" id="prod-elfbar-raya-d1-blackberry-cranberry-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-blackberry-cranberry-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Blackberry Cranberry</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-grape-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-grape-ice.jpg" alt="Elf Bar Raya D3 Grape ice - 25000" id="prod-elf-bar-raya-d3-grape-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-grape-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Grape ice - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-iget-soul-jasmine-mint.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_iget-soul-jasmine-mint.jpg" alt="IGET SOUL B40000 - Jasmine Mint" id="prod-iget-soul-jasmine-mint-img">
+                    <div class="product-overlay">
+                        <a href="product-iget-soul-jasmine-mint.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">IGET SOUL B40000 - Jasmine Mint</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-summer-edition-grape-ice-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-summer-edition-grape-ice-40k-puffs.jpg" alt="ELF BAR ICE KING – SUMMER EDITION – GRAPE ICE – 40K PUFFS" id="prod-elf-bar-ice-king-summer-edition-grape-ice-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-summer-edition-grape-ice-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR ICE KING – SUMMER EDITION – GRAPE ICE – 40K PUFFS</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-americano-ice-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-americano-ice-13000-puffs.jpg" alt="Elfbar Raya D1 - Americano Ice" id="prod-elfbar-raya-d1-americano-ice-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-americano-ice-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Americano Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-sweet-king-30k-cotton-candy-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-sweet-king-30k-cotton-candy-ice.jpg" alt="Elf bar Sweet king 30k - Cotton candy ice" id="prod-elf-bar-sweet-king-30k-cotton-candy-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-sweet-king-30k-cotton-candy-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf bar Sweet king 30k - Cotton candy ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-sweet-king-30k-blue-razz-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-sweet-king-30k-blue-razz-ice.jpg" alt="Elf bar Sweet king 30k - Blue Razz ice" id="prod-elf-bar-sweet-king-30k-blue-razz-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-sweet-king-30k-blue-razz-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf bar Sweet king 30k - Blue Razz ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-blueberry-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-blueberry-ice.jpg" alt="Elf Bar Raya D3 Pro 30K - Blueberry Ice" id="prod-elf-bar-raya-d3-pro-30k-blueberry-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-blueberry-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro 30K - Blueberry Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-strawberry-guava-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-strawberry-guava-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Strawberry Guava" id="prod-elf-bar-raya-d1-strawberry-guava-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-strawberry-guava-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Strawberry Guava</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-buy-elf-bar-trio-strawberry-mango-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_buy-elf-bar-trio-strawberry-mango-40k-puffs.jpg" alt="Buy Elf Bar Trio - Strawberry Mango - 40k Puffs" id="prod-buy-elf-bar-trio-strawberry-mango-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-buy-elf-bar-trio-strawberry-mango-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Buy Elf Bar Trio - Strawberry Mango - 40k Puffs</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-peach-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-peach-ice.jpg" alt="Elf bar Raya d3 pro -30k - Peach ice" id="prod-elf-bar-raya-d3-pro-30k-peach-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-peach-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf bar Raya d3 pro -30k - Peach ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-iget-move-b50000-50k-puffs-2-flavours-in-1-device.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_iget-move-b50000-50k-puffs-2-flavours-in-1-device.jpg" alt="IGET MOVE B50000 (50k Puffs – 2 Flavours in 1 device)" id="prod-iget-move-b50000-50k-puffs-2-flavours-in-1-device-img">
+                    <div class="product-overlay">
+                        <a href="product-iget-move-b50000-50k-puffs-2-flavours-in-1-device.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">IGET MOVE B50000 (50k Puffs – 2 Flavours in 1 device)</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-blueberry-ice-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-blueberry-ice-13000-puffs.jpg" alt="Elfbar Raya D1 - Blueberry Ice" id="prod-elfbar-raya-d1-blueberry-ice-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-blueberry-ice-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Blueberry Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-moon-night-sikanji.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-moon-night-sikanji.jpg" alt="Elf Bar MoonNight 40k – Sikanji" id="prod-elf-bar-moon-night-sikanji-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-moon-night-sikanji.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar MoonNight 40k – Sikanji</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-lemon-lime-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-lemon-lime-13000-puffs.jpg" alt="Elfbar Raya D1 - Lemon Lime" id="prod-elfbar-raya-d1-lemon-lime-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-lemon-lime-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Lemon Lime</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-sweet-king-30k-blackberry-cranberry.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-sweet-king-30k-blackberry-cranberry.jpg" alt="Elf bar Sweet king 30k - Blackberry cranberry" id="prod-elf-bar-sweet-king-30k-blackberry-cranberry-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-sweet-king-30k-blackberry-cranberry.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf bar Sweet king 30k - Blackberry cranberry</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-summer-edition-mango-ice-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-summer-edition-mango-ice-40k-puffs.jpg" alt="ELF BAR ICE KING – SUMMER EDITION – MANGO ICE – 40K PUFFS" id="prod-elf-bar-ice-king-summer-edition-mango-ice-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-summer-edition-mango-ice-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR ICE KING – SUMMER EDITION – MANGO ICE – 40K PUFFS</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pineapple-kiwi-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pineapple-kiwi-ice.jpg" alt="ELF BAR RAYA D3 Kiwi Pineapple Ice - 25000" id="prod-elf-bar-raya-d3-pineapple-kiwi-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pineapple-kiwi-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D3 Kiwi Pineapple Ice - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-blackberry-cranberry.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-blackberry-cranberry.jpg" alt="Elf Bar Raya D3 Blackberry cranberry - 25000" id="prod-elf-bar-raya-d3-blackberry-cranberry-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-blackberry-cranberry.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Blackberry cranberry - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-moon-40k-blackberry-cranberry.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-moon-40k-blackberry-cranberry.jpg" alt="Elf Bar MoonNight 40k - Blackberry Cranberry" id="prod-elf-bar-moon-40k-blackberry-cranberry-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-moon-40k-blackberry-cranberry.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar MoonNight 40k - Blackberry Cranberry</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-strawberry-raspberry-cherry-25000.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/product_disposable_vape.png" alt="ELF BAR RAYA D3 – Strawberry Raspberry Cherry – 25000" id="prod-elf-bar-raya-d3-strawberry-raspberry-cherry-25000-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-strawberry-raspberry-cherry-25000.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D3 – Strawberry Raspberry Cherry – 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-sweet-king-30k-kala-khata-syrup.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-sweet-king-30k-kala-khata-syrup.jpg" alt="Elf bar Sweet king 30k - Kala khata syrup" id="prod-elf-bar-sweet-king-30k-kala-khata-syrup-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-sweet-king-30k-kala-khata-syrup.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf bar Sweet king 30k - Kala khata syrup</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-funky-republic-fi3000-triple-berry-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_funky-republic-fi3000-triple-berry-ice.jpg" alt="Funky Republic Fi3000 – Triple Berry Ice" id="prod-funky-republic-fi3000-triple-berry-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-funky-republic-fi3000-triple-berry-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Funky Republic Fi3000 – Triple Berry Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-blueberry-raspberry-watermelon.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-blueberry-raspberry-watermelon.jpg" alt="Elf Bar Raya D3 Pro 30K Blueberry Raspberry Watermelon" id="prod-elf-bar-raya-d3-pro-30k-blueberry-raspberry-watermelon-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-blueberry-raspberry-watermelon.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro 30K Blueberry Raspberry Watermelon</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-40000-puffs-peach-mango.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-40000-puffs-peach-mango.jpg" alt="Elf Bar Trio - 40000 Puffs - Peach Mango" id="prod-elf-bar-trio-40000-puffs-peach-mango-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-40000-puffs-peach-mango.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Trio - 40000 Puffs - Peach Mango</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-strawberry-watermelon-25000.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-strawberry-watermelon-25000.jpg" alt="ELF BAR RAYA D3 – Strawberry Watermelon – 25000" id="prod-elf-bar-raya-d3-strawberry-watermelon-25000-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-strawberry-watermelon-25000.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D3 – Strawberry Watermelon – 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-40k-blue-razz-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-40k-blue-razz-ice.jpg" alt="Elf Bar TRIO 40000 Puffs - Blue Razz Ice" id="prod-elf-bar-trio-40k-blue-razz-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-40k-blue-razz-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar TRIO 40000 Puffs - Blue Razz Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-moon-40k-triple-mango.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-moon-40k-triple-mango.jpg" alt="Elf Bar MoonNight 40k - Triple Mango" id="prod-elf-bar-moon-40k-triple-mango-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-moon-40k-triple-mango.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar MoonNight 40k - Triple Mango</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-40k-puffs-strawberry-kiwi.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-40k-puffs-strawberry-kiwi.jpg" alt="Elf Bar TRIO 40000 Puffs – Strawberry Kiwi" id="prod-elf-bar-trio-40k-puffs-strawberry-kiwi-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-40k-puffs-strawberry-kiwi.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar TRIO 40000 Puffs – Strawberry Kiwi</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-lychee-juicy-peach-40k-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-lychee-juicy-peach-40k-puffs.jpg" alt="Elf Bar Trio - Lychee Juicy Peach - 40k Puffs" id="prod-elf-bar-trio-lychee-juicy-peach-40k-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-lychee-juicy-peach-40k-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Trio - Lychee Juicy Peach - 40k Puffs</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-sweet-king-30k-watermelon-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-sweet-king-30k-watermelon-ice.jpg" alt="Elf bar Sweet king 30k - Watermelon ice" id="prod-elf-bar-sweet-king-30k-watermelon-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-sweet-king-30k-watermelon-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf bar Sweet king 30k - Watermelon ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-grape-ice-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-grape-ice-13000-puffs.jpg" alt="Elfbar Raya D1 -  Grape ice" id="prod-elfbar-raya-d1-grape-ice-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-grape-ice-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 -  Grape ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elfbar-raya-d1-peach-ice-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elfbar-raya-d1-peach-ice-13000-puffs.jpg" alt="Elfbar Raya D1 - Peach Ice" id="prod-elfbar-raya-d1-peach-ice-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elfbar-raya-d1-peach-ice-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elfbar Raya D1 - Peach Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-blackberry-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-blackberry-ice.jpg" alt="Elf Bar Raya D3 Pro - 30k - Blackberry Ice" id="prod-elf-bar-raya-d3-pro-30k-blackberry-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-blackberry-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro - 30k - Blackberry Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-lemon-lime-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-lemon-lime-ice.jpg" alt="Elf Bar Raya D3 Lemon lime ice - 25000" id="prod-elf-bar-raya-d3-lemon-lime-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-lemon-lime-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Lemon lime ice - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-funky-republic-fi3000-blue-razz-ice-3000-puffs-disposable-vape.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_funky-republic-fi3000-blue-razz-ice-3000-puffs-disposable-vape.jpg" alt="Funky Republic Fi3000 – Blue Razz Ice | 3000 Puffs Disposable Vape" id="prod-funky-republic-fi3000-blue-razz-ice-3000-puffs-disposable-vape-img">
+                    <div class="product-overlay">
+                        <a href="product-funky-republic-fi3000-blue-razz-ice-3000-puffs-disposable-vape.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Funky Republic Fi3000 – Blue Razz Ice | 3000 Puffs Disposable Vape</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-blue-razz-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-blue-razz-ice.jpg" alt="Elf Bar Raya D3 Blue Razz Ice - 25000" id="prod-elf-bar-raya-d3-blue-razz-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-blue-razz-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Blue Razz Ice - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-moonnight-40k-peach-lychee-blackcurrant172088.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-moonnight-40k-peach-lychee-blackcurrant172088.jpg" alt="Elf Bar MoonNight 40K - Peach Lychee Blackcurrant" id="prod-elf-bar-moonnight-40k-peach-lychee-blackcurrant172088-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-moonnight-40k-peach-lychee-blackcurrant172088.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar MoonNight 40K - Peach Lychee Blackcurrant</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-iget-soul-cherry-pomegranate.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_iget-soul-cherry-pomegranate.jpg" alt="IGET SOUL B40000 - Cherry Pomegranate" id="prod-iget-soul-cherry-pomegranate-img">
+                    <div class="product-overlay">
+                        <a href="product-iget-soul-cherry-pomegranate.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">IGET SOUL B40000 - Cherry Pomegranate</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-miami-mint.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-miami-mint.jpg" alt="ELF BAR RAYA D1 - Miami Mint" id="prod-elf-bar-raya-d1-miami-mint-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-miami-mint.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Miami Mint</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-sweet-king-30k-orange-gummy-bear.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-sweet-king-30k-orange-gummy-bear.jpg" alt="Elf Bar Sweet King 30K - Orange Gummy Bear" id="prod-elf-bar-sweet-king-30k-orange-gummy-bear-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-sweet-king-30k-orange-gummy-bear.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Sweet King 30K - Orange Gummy Bear</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-cola-ice-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-cola-ice-30k.jpg" alt="Elf Bar Ice King - Cola Ice - 30K" id="prod-elf-bar-ice-king-cola-ice-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-cola-ice-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Cola Ice - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-blackberry-pomegranate-cherry.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-blackberry-pomegranate-cherry.jpg" alt="Elf Bar Raya D3 Blackberry Pomegranate Cherry - 25000" id="prod-elf-bar-raya-d3-blackberry-pomegranate-cherry-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-blackberry-pomegranate-cherry.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Blackberry Pomegranate Cherry - 25000</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-moon-night-rose-syrup.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-moon-night-rose-syrup.jpg" alt="Elf Bar MoonNight 40k - Rose Syrup" id="prod-elf-bar-moon-night-rose-syrup-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-moon-night-rose-syrup.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar MoonNight 40k - Rose Syrup</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-trio-watermelon-ice-40000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-trio-watermelon-ice-40000-puffs.jpg" alt="Elf Bar Trio - Watermelon Ice - 40,000 Puffs" id="prod-elf-bar-trio-watermelon-ice-40000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-trio-watermelon-ice-40000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Trio - Watermelon Ice - 40,000 Puffs</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-strawberry-kiwi-ice-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-strawberry-kiwi-ice-30k.jpg" alt="Elf Bar Ice King - Strawberry Kiwi Ice - 30K" id="prod-elf-bar-ice-king-strawberry-kiwi-ice-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-strawberry-kiwi-ice-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Strawberry Kiwi Ice - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d1-mango-lychee-bubblegum-13000-puffs.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d1-mango-lychee-bubblegum-13000-puffs.jpg" alt="ELF BAR RAYA D1 - Mango Lychee Bubblegum" id="prod-elf-bar-raya-d1-mango-lychee-bubblegum-13000-puffs-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d1-mango-lychee-bubblegum-13000-puffs.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">ELF BAR RAYA D1 - Mango Lychee Bubblegum</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-raya-d3-pro-30k-peach-mango-watermelon-ice.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-raya-d3-pro-30k-peach-mango-watermelon-ice.jpg" alt="Elf Bar Raya D3 Pro - 30K - Peach Mango Watermelon Ice" id="prod-elf-bar-raya-d3-pro-30k-peach-mango-watermelon-ice-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-raya-d3-pro-30k-peach-mango-watermelon-ice.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Raya D3 Pro - 30K - Peach Mango Watermelon Ice</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="window.location.href='product-elf-bar-ice-king-grape-ice-30k.html'" style="cursor:pointer;">
+                <div class="product-image">
+                    <img src="images/cat_elf-bar-ice-king-grape-ice-30k.jpg" alt="Elf Bar Ice King - Grape Ice - 30K" id="prod-elf-bar-ice-king-grape-ice-30k-img">
+                    <div class="product-overlay">
+                        <a href="product-elf-bar-ice-king-grape-ice-30k.html"><button class="add-to-cart-btn">View Product</button></a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Disposable</span>
+                    <h3 class="product-name">Elf Bar Ice King - Grape Ice - 30K</h3>
+                    <p class="product-price">₹2,200.00</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-container">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i data-lucide="truck" class="feature-icon"></i>
+                    <h3>Free Shipping</h3>
+                    <p>On all orders over $50</p>
+                </div>
+                <div class="feature-box">
+                    <i data-lucide="shield-check" class="feature-icon"></i>
+                    <h3>100% Authentic</h3>
+                    <p>Verified products only</p>
+                </div>
+                <div class="feature-box">
+                    <i data-lucide="refresh-cw" class="feature-icon"></i>
+                    <h3>Easy Returns</h3>
+                    <p>30-day money back guarantee</p>
+                </div>
+                <div class="feature-box">
+                    <i data-lucide="headphones" class="feature-icon"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Expert customer service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo">VAPOR<span>X</span></a>
+                <p>Redefining the standard for premium vaping experiences. Quality, style, and satisfaction delivered.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#">Devices</a>
+                <a href="#">E-Liquids</a>
+                <a href="#">Disposables</a>
+                <a href="#">Accessories</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQ</a>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Returns</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Age Verification</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VaporX. All Rights Reserved. Not for sale to minors.</p>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script>
+    (function () {
+        const canvas = document.getElementById('hero-canvas');
+        const ctx    = canvas.getContext('2d');
+        let W, H;
+
+        function resize() {
+            W = canvas.width  = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // ── Mouse / touch tracking ──────────────────────────────────────
+        const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
+        window.addEventListener('mousemove', e => {
+            mouse.vx = (e.clientX - mouse.x) * 0.4;
+            mouse.vy = (e.clientY - mouse.y) * 0.4;
+            mouse.x  = e.clientX;
+            mouse.y  = e.clientY;
+        });
+        window.addEventListener('touchmove', e => {
+            const t = e.touches[0];
+            mouse.vx = (t.clientX - mouse.x) * 0.4;
+            mouse.vy = (t.clientY - mouse.y) * 0.4;
+            mouse.x  = t.clientX;
+            mouse.y  = t.clientY;
+        }, { passive: true });
+
+        // ── Curl-noise turbulence field ─────────────────────────────────
+        // Layered sin/cos approximation of Perlin noise, then take the curl
+        // so particles swirl realistically without diverging.
+        function fnoise(x, y, t) {
+            const a = Math.sin(x * 0.0025 + t * 0.00028) * Math.cos(y * 0.0020 + t * 0.00021);
+            const b = Math.sin(x * 0.0060 + t * 0.00055 + 1.7) * Math.cos(y * 0.0055 + t * 0.00041 + 0.9) * 0.50;
+            const c = Math.sin(x * 0.0120 + t * 0.00090 + 3.4) * Math.cos(y * 0.0110 + t * 0.00070 + 2.3) * 0.25;
+            return a + b + c;
+        }
+        function curl(x, y, t) {
+            const e  = 1.5;
+            const dydx = (fnoise(x, y + e, t) - fnoise(x, y - e, t)) / (2 * e);
+            const dxdy = (fnoise(x + e, y, t) - fnoise(x - e, y, t)) / (2 * e);
+            return { vx: dydx * 60, vy: -dxdy * 60 };
+        }
+
+        // ── Smoke puff ──────────────────────────────────────────────────
+        class Puff {
+            constructor(x, y, fromMouse) {
+                this.x   = x + (Math.random() - 0.5) * (fromMouse ? 20 : 60);
+                this.y   = y + (Math.random() - 0.5) * (fromMouse ? 20 : 40);
+                // initial velocity inherits mouse motion slightly
+                this.vx  = (Math.random() - 0.5) * 0.5 + (fromMouse ? mouse.vx * 0.12 : 0);
+                this.vy  = -(Math.random() * 0.5 + 0.15) + (fromMouse ? mouse.vy * 0.06 : 0);
+                // start small, expand into a large wisp
+                this.r   = fromMouse ? Math.random() * 18 + 8 : Math.random() * 30 + 15;
+                this.maxR = this.r * (Math.random() * 5 + 6);   // how big it grows
+                // elongation: smoke stretches along direction of travel
+                this.scaleX = 1;
+                this.scaleY = 1;
+                this.angle  = Math.atan2(this.vy, this.vx);
+                this.spin   = (Math.random() - 0.5) * 0.003;   // very slow spin
+                // life
+                this.life  = 1;
+                this.decay = Math.random() * 0.003 + 0.0015;
+                // colour: dark smoke with very subtle purple/blue tint
+                const [pr, pg, pb] = [
+                    [210, 205, 225],   // warm grey-lavender
+                    [195, 205, 220],   // cool grey-blue
+                    [220, 215, 230],   // near-white lavender
+                    [180, 185, 200],   // dark blue-grey
+                ][Math.floor(Math.random() * 4)];
+                this.r_ = pr; this.g_ = pg; this.b_ = pb;
+                this.peakAlpha = fromMouse
+                    ? Math.random() * 0.10 + 0.06
+                    : Math.random() * 0.06 + 0.03;
+            }
+
+            update(t) {
+                // curl field nudges the puff
+                const { vx: cx, vy: cy } = curl(this.x, this.y, t);
+                this.vx += cx * 0.003;
+                this.vy += cy * 0.003;
+                // gentle rise + drag
+                this.vy -= 0.008;
+                this.vx *= 0.992;
+                this.vy *= 0.994;
+                this.x  += this.vx;
+                this.y  += this.vy;
+                // expand and rotate
+                if (this.r < this.maxR) this.r += 0.55;
+                this.angle += this.spin;
+                // elongate along velocity (wispy tendrils)
+                const spd = Math.hypot(this.vx, this.vy);
+                this.scaleX = 1 + spd * 0.18;
+                this.scaleY = 1;
+                // fade: ramp up then decay
+                this.life -= this.decay;
+            }
+
+            draw() {
+                // alpha peaks in middle of life, fades in/out
+                const t01  = 1 - this.life;
+                const ramp = t01 < 0.15 ? t01 / 0.15 : 1;
+                const alpha = this.life * this.peakAlpha * ramp;
+                if (alpha < 0.002) return;
+
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.scale(this.scaleX, this.scaleY);
+
+                const g = ctx.createRadialGradient(0, 0, 0, 0, 0, this.r);
+                g.addColorStop(0,    `rgba(${this.r_},${this.g_},${this.b_},${alpha})`);
+                g.addColorStop(0.35, `rgba(${this.r_},${this.g_},${this.b_},${alpha * 0.65})`);
+                g.addColorStop(0.70, `rgba(${this.r_},${this.g_},${this.b_},${alpha * 0.20})`);
+                g.addColorStop(1,    `rgba(${this.r_},${this.g_},${this.b_},0)`);
+
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // ── Subtle ambient glow (deep purple/blue, barely visible) ──────
+        const orbs = [
+            { xr: 0.18, yr: 0.55, r: 0.38, c: '100,60,180',  ph: 0,   sp: 0.00016 },
+            { xr: 0.78, yr: 0.40, r: 0.30, c: '30,100,160',  ph: 2.5, sp: 0.00019 },
+            { xr: 0.50, yr: 0.85, r: 0.24, c: '120,50,170',  ph: 4.8, sp: 0.00013 },
+        ];
+
+        // ── Pool ────────────────────────────────────────────────────────
+        let puffs  = [];
+        let frame  = 0;
+        let spawnT = 0;
+
+        // seed the scene so it doesn't start empty
+        for (let i = 0; i < 80; i++) {
+            const p = new Puff(Math.random() * W, Math.random() * H * 1.1, false);
+            p.life  = Math.random() * 0.9 + 0.1;
+            puffs.push(p);
+        }
+
+        // ── Render loop ─────────────────────────────────────────────────
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+
+            // deep ambient orbs
+            orbs.forEach(o => {
+                const cx  = (o.xr + Math.sin(frame * o.sp * 1200 + o.ph) * 0.13) * W;
+                const cy  = (o.yr + Math.cos(frame * o.sp * 900  + o.ph) * 0.10) * H;
+                const rad = o.r * Math.min(W, H);
+                const g   = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+                g.addColorStop(0,   `rgba(${o.c},0.10)`);
+                g.addColorStop(0.5, `rgba(${o.c},0.03)`);
+                g.addColorStop(1,   `rgba(${o.c},0)`);
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // spawn puffs
+            spawnT++;
+            const mspeed = Math.hypot(mouse.vx, mouse.vy);
+
+            // ambient bottom-rising smoke (always on)
+            if (spawnT % 2 === 0) {
+                puffs.push(new Puff(Math.random() * W, H + 20, false));
+            }
+            // mouse smoke — more when moving fast
+            const mouseRate = mspeed > 4 ? 1 : mspeed > 1 ? 2 : 4;
+            if (spawnT % mouseRate === 0 && mouse.x > 0) {
+                puffs.push(new Puff(mouse.x, mouse.y, true));
+            }
+
+            // update + draw, cull dead
+            puffs = puffs.filter(p => p.life > 0 && p.y > -p.r * 2);
+            puffs.forEach(p => { p.update(frame); p.draw(); });
+
+            // hard cap
+            if (puffs.length > 400) puffs.splice(0, puffs.length - 400);
+
+            frame++;
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        // ── Hamburger menu ──────────────────────────────────────────────
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('nav-links');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
+            });
+            navLinks.querySelectorAll('a').forEach(a =>
+                a.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                })
+            );
+        }
+    })();
+    </script>
+</body>
+</html>
